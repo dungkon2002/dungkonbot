@@ -1,0 +1,25 @@
+{
+  "threads": {
+    "7579754125551410699": {
+      "channels": [],
+      "filter": {
+        "seeds": [],
+        "tools": [],
+        "weather": []
+      }
+    },
+    "7247604100952307631": {
+      "channels": [],
+      "filter": {
+        "seeds": [],
+        "tools": [],
+        "weather": []
+      }
+    }
+  },
+  "types": {
+    "7579754125551410699": "direct",
+    "7247604100952307631": "group",
+    "thread_test_1": "group"
+  }
+}

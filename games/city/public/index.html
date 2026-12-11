@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CITY ONLINE — Babylon.js Urban Open World</title>
+  <link rel="stylesheet" href="/public/styles.css" />
+</head>
+<body oncontextmenu="return false;">
+  <canvas id="game-canvas" oncontextmenu="return false;"></canvas>
+  <div class="crosshair" id="crosshair"></div>
+  <div class="interact-prompt" id="interact-prompt"></div>
+
+  <!-- LOGIN GATE (NHẬP UID & MẬT KHẨU TẠO QUA TIN NHẮN RIÊNG BOT) -->
+  <div class="login-overlay" id="login-overlay">
+    <form class="login-card" id="login-form">
+      <h2 style="color:#38bdf8">🌆 CITY ONLINE — ĐĂNG NHẬP</h2>
+      <p style="font-size:12px;color:#94a3b8" id="login-hint">
+        Nhập UID Zalo và Mật khẩu bạn đã tạo với Bot ở tin nhắn riêng (<code>!city setpass &lt;mật_khẩu&gt;</code>).
+      </p>
+      <label style="font-size:12px">UID Zalo của bạn</label>
+      <input type="text" id="login-uid" placeholder="Ví dụ: 7579754125551410699" required />
+      <label style="font-size:12px">Mật khẩu tài khoản City</label>
+      <input type="password" id="login-pass" placeholder="Nhập mật khẩu..." required />
+      <div id="login-error" style="font-size:12px;color:#f87171;min-height:16px"></div>
+      <button class="btn" type="submit" style="padding:11px;font-size:14px">🔐 Đăng Nhập Vào Thành Phố</button>
+    </form>
+  </div>
+
+  <!-- TOP LEFT: MISSION & NOTIFICATIONS -->
+  <div class="gta-top-left">
+    <div class="mission-box" id="hud-mission">🎯 Nhiệm vụ: Khởi nghiệp tại Thành Phố (!city)</div>
+    <div class="notify-feed" id="notify-feed"></div>
+  </div>
+
+  <!-- TOP RIGHT: GTA V MONEY, PLAYER ID, ONLINE, SPEEDOMETER -->
+  <div class="gta-top-right">
+    <div class="gta-money-cash" id="hud-cash">$0</div>
+    <div class="gta-money-bank" id="hud-bank">🏦 $0</div>
+    <div class="gta-meta-row">
+      <span class="pill" id="hud-id">ID: ---</span>
+      <span class="pill gold" id="hud-level">Lv.1</span>
+      <span class="pill green" id="hud-online">🟢 1 Online</span>
+      <span class="pill" id="hud-gpu">WebGL 2</span>
+    </div>
+    <div class="gta-meta-row" id="hud-weather-row">
+      <span class="pill" id="hud-time">☀️ 12:00</span>
+    </div>
+    <div class="speedometer-card" id="speedometer">
+      <div class="speed-val"><span id="hud-speed">0</span> <span style="font-size:12px">KM/H</span></div>
+      <div style="font-size:11px;color:#cbd5e1">⛽ Xăng: <span id="hud-fuel">100</span>%</div>
+      <div class="bar-track"><div class="bar-fill bar-armor" id="bar-fuel-fill" style="width:100%"></div></div>
+    </div>
+  </div>
+
+  <!-- CHAT BOX -->
+  <div class="gta-chat-wrap">
+    <div class="chat-messages" id="chat-messages"></div>
+    <form class="chat-form" id="chat-form">
+      <select id="chat-scope">
+        <option value="global">Thế giới</option>
+        <option value="near">Gần</option>
+      </select>
+      <input type="text" id="chat-input" placeholder="Chat (/ để mở)..." maxlength="200" />
+      <button class="btn" type="submit">Gửi</button>
+    </form>
+  </div>
+
+  <!-- BOTTOM LEFT: GTA V MINIMAP + HEALTH + ARMOR + HUNGER + THIRST -->
+  <div class="gta-minimap-wrap">
+    <div class="zone-caption">
+      <span id="hud-zone">Quảng Trường</span>
+      <span id="voice-status" style="color:#4ade80"></span>
+    </div>
+    <canvas id="minimap" width="214" height="138"></canvas>
+    <div class="vital-bars">
+      <div class="bar-track" title="Máu (HP)"><div class="bar-fill bar-hp" id="bar-hp" style="width:100%"></div></div>
+      <div class="bar-track" title="Giáp (Armor)"><div class="bar-fill bar-armor" id="bar-armor" style="width:100%"></div></div>
+      <div class="bar-track" title="Độ no (Hunger)"><div class="bar-fill bar-hunger" id="bar-hunger" style="width:100%"></div></div>
+      <div class="bar-track" title="Độ khát (Thirst)"><div class="bar-fill bar-thirst" id="bar-thirst" style="width:100%"></div></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM RIGHT: QUICK BUTTONS, MIC PTT / ALWAYS ON, VEHICLE, D-PAD -->
+  <div class="hud-controls-br">
+    <div class="quick-bar">
+      <button class="hud-btn" id="btn-mic">🎙️ Mic</button>
+      <button class="hud-btn" id="btn-veh">🚗 Lên/Xuống Xe (E)</button>
+      <button class="hud-btn" id="btn-cam">🎥 Góc Nhìn (C)</button>
+      <button class="hud-btn" id="btn-phone">📱 Điện Thoại (P)</button>
+      <button class="hud-btn" id="btn-settings">⚙️ Cài Đặt</button>
+      <button class="hud-btn gm" id="btn-gm-hud" style="display:none">👑 GM</button>
+    </div>
+    <div class="dpad">
+      <div></div><button data-dir="up">▲</button><div></div>
+      <button data-dir="left">◀</button><button data-dir="down">▼</button><button data-dir="right">▶</button>
+    </div>
+  </div>
+
+  <!-- MODAL PANEL -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="panel-box">
+      <div class="panel-header">
+        <h3 id="panel-title">Menu</h3>
+        <button class="btn ghost" id="panel-close">✕ Đóng (Esc)</button>
+      </div>
+      <div class="panel-body" id="panel-body"></div>
+    </div>
+  </div>
+
+  <script src="/vendor/babylon.js"></script>
+  <script src="/vendor/babylonjs.loaders.min.js"></script>
+  <script type="module" src="/public/app.js"></script>
+</body>
+</html>

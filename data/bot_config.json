@@ -1,0 +1,14 @@
+{
+  "botName": "Dũngkon",
+  "prefix": "!",
+  "adminIds": [
+    "7579754125551410699",
+    "618192783368477615"
+  ],
+  "ignoreSelf": false,
+  "allowSelfCommands": false,
+  "defaultCooldownMs": 1500,
+  "autoReconnect": true,
+  "logging": true,
+  "updatedAt": "2026-11-11T06:10:36.836Z"
+}

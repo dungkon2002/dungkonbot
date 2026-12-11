@@ -1,0 +1,160 @@
+{
+    "123456789": {
+        "inventory": [],
+        "rod": null,
+        "zone": null,
+        "charms": [],
+        "baits": {
+            "b1": 0,
+            "b2": 0,
+            "b3": 0,
+            "b4": 0,
+            "b5": 0,
+            "b6": 0,
+            "b7": 0,
+            "b8": 0,
+            "b9": 0,
+            "b10": 0,
+            "b11": 0,
+            "b12": 0,
+            "b13": 0,
+            "b14": 0,
+            "b15": 0,
+            "b16": 0,
+            "b17": 0,
+            "b18": 0
+        },
+        "activeBait": null,
+        "ownedTraps": {
+            "t1": 0,
+            "t2": 0,
+            "t3": 0,
+            "t4": 0
+        },
+        "deployedTraps": [],
+        "exp": 0,
+        "level": 1,
+        "ownedRods": {},
+        "biggestFish": null,
+        "totalRareCaught": 0,
+        "materials": {},
+        "craftedSecretRods": []
+    },
+    "61572992199096": {
+        "level": 1,
+        "exp": 0,
+        "rod": null,
+        "fishes": [],
+        "baits": {
+            "b4": 3,
+            "b1": 18
+        },
+        "traps": [],
+        "charms": []
+    },
+    "61591632881218": {
+        "level": 1,
+        "exp": 0,
+        "rod": null,
+        "fishes": [],
+        "baits": {
+            "b1": 9,
+            "b5": 6
+        },
+        "traps": [],
+        "charms": []
+    },
+    "100008108222938": {
+        "level": 1,
+        "exp": 0,
+        "rod": null,
+        "fishes": [],
+        "baits": {
+            "b4": 3
+        },
+        "traps": [],
+        "charms": []
+    },
+    "61556195711247": {
+        "level": 1,
+        "exp": 0,
+        "rod": null,
+        "fishes": [],
+        "baits": {
+            "b4": 5
+        },
+        "traps": [],
+        "charms": []
+    },
+    "61570802198128": {
+        "level": 1,
+        "exp": 0,
+        "rod": null,
+        "fishes": [],
+        "baits": {
+            "b4": 4
+        },
+        "traps": [],
+        "charms": []
+    },
+    "100025251071564": {
+        "level": 1,
+        "exp": 0,
+        "rod": null,
+        "fishes": [],
+        "baits": {
+            "b5": 7
+        },
+        "traps": [],
+        "charms": []
+    },
+    "globalState": {
+        "weather": "nang",
+        "lastUpdate": 1794114354813,
+        "market": [],
+        "nextMarketId": 1,
+        "materialMarket": [],
+        "nextMaterialMarketId": 1
+    },
+    "7579754125551410699": {
+        "inventory": [],
+        "rod": null,
+        "zone": null,
+        "charms": [],
+        "baits": {
+            "b1": 0,
+            "b2": 0,
+            "b3": 0,
+            "b4": 0,
+            "b5": 0,
+            "b6": 0,
+            "b7": 0,
+            "b8": 0,
+            "b9": 0,
+            "b10": 0,
+            "b11": 0,
+            "b12": 0,
+            "b13": 0,
+            "b14": 0,
+            "b15": 0,
+            "b16": 0,
+            "b17": 0,
+            "b18": 0
+        },
+        "activeBait": null,
+        "ownedTraps": {
+            "t1": 0,
+            "t2": 0,
+            "t3": 0,
+            "t4": 0
+        },
+        "deployedTraps": [],
+        "exp": 0,
+        "level": 1,
+        "ownedRods": {},
+        "biggestFish": null,
+        "totalRareCaught": 0,
+        "materials": {},
+        "craftedSecretRods": []
+    }
+}
