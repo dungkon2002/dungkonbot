@@ -1,12 +1,11 @@
 # 🤖 Hướng dẫn sử dụng Zalo Bot (`bot/`)
 
-Thư mục `bot/` hiện tại là **một dự án độc lập (Standalone)** chứa toàn bộ mã nguồn, API Zalo, cơ sở dữ liệu SQLite, hệ thống cấm (ban) và 30 lệnh chức năng. Bạn có thể sao chép thư mục `bot/` này mang sang bất kỳ máy tính, VPS hoặc server nào khác để chạy.
+Thư mục hiện tại là **một dự án độc lập (Standalone)** chứa toàn bộ mã nguồn, API Zalo, cơ sở dữ liệu SQLite, hệ thống cấm (ban) và 30 lệnh chức năng. Bạn có thể sao chép thư mục `bot/` này mang sang bất kỳ máy tính, VPS hoặc server nào khác để chạy.
 
 ---
 
-## 1. Cách chạy bot độc lập (Khi copy folder `bot` đi nơi khác)
-
-Chỉ cần mở terminal trong thư mục `bot/` và chạy:
+## 1. Cách chạy bot
+Chỉ cần mở terminal trong thư mục và chạy:
 ```bash
 # 1. Cài đặt các thư viện cần thiết (chỉ chạy lần đầu)
 npm install
@@ -25,12 +24,13 @@ npm run bot
 
 ## 2. Cấu hình (`bot/config.js`)
 
-Mở file `bot/config.js` để chỉnh sửa các thiết lập:
+Mở file `config.js` để chỉnh sửa các thiết lập:
 - `prefix`: Ký tự bắt đầu lệnh (mặc định: `!`). Ví dụ: `!ping`, `!help`.
 - `botName`: Tên bot hiển thị trong các thông báo.
 - `adminIds`: Danh sách ID người dùng có quyền Admin (mặc định bot tự nhận diện ID tài khoản bot).
 - `defaultCooldownMs`: Thời gian chờ giữa các lần gọi lệnh của mỗi user (chống spam, mặc định: 1500ms).
 - `ignoreSelf`: Tự động bỏ qua tin nhắn do bot tự gửi để tránh lặp vô tận (mặc định: `true`).
+- `apiKey`: để sử dụng các lệnh có api heohong.site
 
 ---
 
